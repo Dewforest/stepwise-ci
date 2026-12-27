@@ -10,7 +10,7 @@ tags: devchallenge, sentrychallenge
 
 Build #218 had a three-line traceback. My agent took 370 milliseconds, used 170 tokens and came back with “Run unavailable.”
 
-The build existed. I had just run it.
+I opened the captured log and found the exception on line 16. The agent had never seen that line.
 
 I built **Stepwise** to follow a CI question from the first model call to the exact line of evidence. A small local model chooses a build number. A read-only tool fetches its log. The model then has to name the exception and cite the line where it appears. A verifier checks that line before showing the answer as supported.
 
@@ -65,7 +65,7 @@ I froze the prompts, fix and scoring rule, then ran eight new failure programs. 
 
 ## Traces and Screenshots
 
-I sent a fresh run to [Sentry Local](https://cli.sentry.dev/commands/local/) using the Python SDK’s normal HTTP transport. The screenshots below are from Sentry’s own viewer at [local.sentry.dev](https://local.sentry.dev/), connected to a loopback receiver. The events stayed on my machine. I used no hosted project.
+I sent a fresh run to [Sentry Local’s agent tracer](https://cli.sentry.dev/commands/local/#agent-tracing) using the Python SDK’s HTTP transport. The four screenshots below come from [Sentry’s viewer](https://local.sentry.dev/) connected to the local receiver. The events stayed on my machine. I used no hosted project.
 
 **1. The second chat ran even after the lookup failed.** The 370 ms waterfall for build 218 shows the second chat taking 165 ms. The tool returned normally.
 
