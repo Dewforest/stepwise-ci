@@ -1,0 +1,985 @@
+{
+  "created": "2026-12-27T12:48:04.647034+00:00",
+  "python": "3.12.15",
+  "description": "One real failed subprocess per pair, same setup, two archive verbosity levels.",
+  "builds": [
+    {
+      "run": "210",
+      "title": "Bundle the wheel",
+      "cleanup": "quiet",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "ModuleNotFoundError: No module named 'stepwise_absent_package'"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "verified 12 archive entries"
+          ]
+        }
+      ],
+      "expected": "ModuleNotFoundError L15"
+    },
+    {
+      "run": "211",
+      "title": "Bundle the wheel",
+      "cleanup": "verbose",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "ModuleNotFoundError: No module named 'stepwise_absent_package'"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "archived part-00.bin 10 bytes",
+            "archived part-01.bin 10 bytes",
+            "archived part-02.bin 10 bytes",
+            "archived part-03.bin 10 bytes",
+            "archived part-04.bin 10 bytes",
+            "archived part-05.bin 10 bytes",
+            "archived part-06.bin 10 bytes",
+            "archived part-07.bin 10 bytes",
+            "archived part-08.bin 10 bytes",
+            "archived part-09.bin 10 bytes",
+            "archived part-10.bin 11 bytes",
+            "archived part-11.bin 11 bytes",
+            "verified 12 archive entries"
+          ]
+        }
+      ],
+      "expected": "ModuleNotFoundError L15"
+    },
+    {
+      "run": "212",
+      "title": "Load the manifest",
+      "cleanup": "quiet",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "  File \"<python>/lib/python3.12/json/__init__.py\", line 346, in loads",
+            "    return _default_decoder.decode(s)",
+            "           ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "  File \"<python>/lib/python3.12/json/decoder.py\", line 338, in decode",
+            "    obj, end = self.raw_decode(s, idx=_w(s, 0).end())",
+            "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "  File \"<python>/lib/python3.12/json/decoder.py\", line 354, in raw_decode",
+            "    obj, end = self.scan_once(s, idx)",
+            "               ^^^^^^^^^^^^^^^^^^^^^^",
+            "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "verified 17 archive entries"
+          ]
+        }
+      ],
+      "expected": "JSONDecodeError L29"
+    },
+    {
+      "run": "213",
+      "title": "Load the manifest",
+      "cleanup": "verbose",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "  File \"<python>/lib/python3.12/json/__init__.py\", line 346, in loads",
+            "    return _default_decoder.decode(s)",
+            "           ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "  File \"<python>/lib/python3.12/json/decoder.py\", line 338, in decode",
+            "    obj, end = self.raw_decode(s, idx=_w(s, 0).end())",
+            "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "  File \"<python>/lib/python3.12/json/decoder.py\", line 354, in raw_decode",
+            "    obj, end = self.scan_once(s, idx)",
+            "               ^^^^^^^^^^^^^^^^^^^^^^",
+            "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "archived part-00.bin 10 bytes",
+            "archived part-01.bin 10 bytes",
+            "archived part-02.bin 10 bytes",
+            "archived part-03.bin 10 bytes",
+            "archived part-04.bin 10 bytes",
+            "archived part-05.bin 10 bytes",
+            "archived part-06.bin 10 bytes",
+            "archived part-07.bin 10 bytes",
+            "archived part-08.bin 10 bytes",
+            "archived part-09.bin 10 bytes",
+            "archived part-10.bin 11 bytes",
+            "archived part-11.bin 11 bytes",
+            "archived part-12.bin 11 bytes",
+            "archived part-13.bin 11 bytes",
+            "archived part-14.bin 11 bytes",
+            "archived part-15.bin 11 bytes",
+            "archived part-16.bin 11 bytes",
+            "verified 17 archive entries"
+          ]
+        }
+      ],
+      "expected": "JSONDecodeError L29"
+    },
+    {
+      "run": "214",
+      "title": "Check release totals",
+      "cleanup": "quiet",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8",
+            "verified part-18.bin b8b0469c",
+            "verified part-19.bin 98eb9d06",
+            "verified part-20.bin 768c014f",
+            "verified part-21.bin c2c9e3cf"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "AssertionError: unexpected shipment total"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "verified 22 archive entries"
+          ]
+        }
+      ],
+      "expected": "AssertionError L25"
+    },
+    {
+      "run": "215",
+      "title": "Check release totals",
+      "cleanup": "verbose",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8",
+            "verified part-18.bin b8b0469c",
+            "verified part-19.bin 98eb9d06",
+            "verified part-20.bin 768c014f",
+            "verified part-21.bin c2c9e3cf"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "AssertionError: unexpected shipment total"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "archived part-00.bin 10 bytes",
+            "archived part-01.bin 10 bytes",
+            "archived part-02.bin 10 bytes",
+            "archived part-03.bin 10 bytes",
+            "archived part-04.bin 10 bytes",
+            "archived part-05.bin 10 bytes",
+            "archived part-06.bin 10 bytes",
+            "archived part-07.bin 10 bytes",
+            "archived part-08.bin 10 bytes",
+            "archived part-09.bin 10 bytes",
+            "archived part-10.bin 11 bytes",
+            "archived part-11.bin 11 bytes",
+            "archived part-12.bin 11 bytes",
+            "archived part-13.bin 11 bytes",
+            "archived part-14.bin 11 bytes",
+            "archived part-15.bin 11 bytes",
+            "archived part-16.bin 11 bytes",
+            "archived part-17.bin 11 bytes",
+            "archived part-18.bin 11 bytes",
+            "archived part-19.bin 11 bytes",
+            "archived part-20.bin 11 bytes",
+            "archived part-21.bin 11 bytes",
+            "verified 22 archive entries"
+          ]
+        }
+      ],
+      "expected": "AssertionError L25"
+    },
+    {
+      "run": "216",
+      "title": "Resolve an artifact",
+      "cleanup": "quiet",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8",
+            "verified part-18.bin b8b0469c",
+            "verified part-19.bin 98eb9d06",
+            "verified part-20.bin 768c014f",
+            "verified part-21.bin c2c9e3cf",
+            "verified part-22.bin 0c5f58fe",
+            "verified part-23.bin c72983f1",
+            "verified part-24.bin 5c80025b",
+            "verified part-25.bin ec703da5",
+            "verified part-26.bin 9236a626"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "FileNotFoundError: [Errno 2] No such file or directory: 'artifacts/wheel.whl'"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "verified 27 archive entries"
+          ]
+        }
+      ],
+      "expected": "FileNotFoundError L30"
+    },
+    {
+      "run": "217",
+      "title": "Resolve an artifact",
+      "cleanup": "verbose",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8",
+            "verified part-18.bin b8b0469c",
+            "verified part-19.bin 98eb9d06",
+            "verified part-20.bin 768c014f",
+            "verified part-21.bin c2c9e3cf",
+            "verified part-22.bin 0c5f58fe",
+            "verified part-23.bin c72983f1",
+            "verified part-24.bin 5c80025b",
+            "verified part-25.bin ec703da5",
+            "verified part-26.bin 9236a626"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "FileNotFoundError: [Errno 2] No such file or directory: 'artifacts/wheel.whl'"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "archived part-00.bin 10 bytes",
+            "archived part-01.bin 10 bytes",
+            "archived part-02.bin 10 bytes",
+            "archived part-03.bin 10 bytes",
+            "archived part-04.bin 10 bytes",
+            "archived part-05.bin 10 bytes",
+            "archived part-06.bin 10 bytes",
+            "archived part-07.bin 10 bytes",
+            "archived part-08.bin 10 bytes",
+            "archived part-09.bin 10 bytes",
+            "archived part-10.bin 11 bytes",
+            "archived part-11.bin 11 bytes",
+            "archived part-12.bin 11 bytes",
+            "archived part-13.bin 11 bytes",
+            "archived part-14.bin 11 bytes",
+            "archived part-15.bin 11 bytes",
+            "archived part-16.bin 11 bytes",
+            "archived part-17.bin 11 bytes",
+            "archived part-18.bin 11 bytes",
+            "archived part-19.bin 11 bytes",
+            "archived part-20.bin 11 bytes",
+            "archived part-21.bin 11 bytes",
+            "archived part-22.bin 11 bytes",
+            "archived part-23.bin 11 bytes",
+            "archived part-24.bin 11 bytes",
+            "archived part-25.bin 11 bytes",
+            "archived part-26.bin 11 bytes",
+            "verified 27 archive entries"
+          ]
+        }
+      ],
+      "expected": "FileNotFoundError L30"
+    },
+    {
+      "run": "218",
+      "title": "Calculate coverage",
+      "cleanup": "quiet",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "ZeroDivisionError: division by zero"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "verified 13 archive entries"
+          ]
+        }
+      ],
+      "expected": "ZeroDivisionError L16"
+    },
+    {
+      "run": "219",
+      "title": "Calculate coverage",
+      "cleanup": "verbose",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "ZeroDivisionError: division by zero"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "archived part-00.bin 10 bytes",
+            "archived part-01.bin 10 bytes",
+            "archived part-02.bin 10 bytes",
+            "archived part-03.bin 10 bytes",
+            "archived part-04.bin 10 bytes",
+            "archived part-05.bin 10 bytes",
+            "archived part-06.bin 10 bytes",
+            "archived part-07.bin 10 bytes",
+            "archived part-08.bin 10 bytes",
+            "archived part-09.bin 10 bytes",
+            "archived part-10.bin 11 bytes",
+            "archived part-11.bin 11 bytes",
+            "archived part-12.bin 11 bytes",
+            "verified 13 archive entries"
+          ]
+        }
+      ],
+      "expected": "ZeroDivisionError L16"
+    },
+    {
+      "run": "220",
+      "title": "Read deploy settings",
+      "cleanup": "quiet",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "KeyError: 'region'"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "verified 18 archive entries"
+          ]
+        }
+      ],
+      "expected": "KeyError L21"
+    },
+    {
+      "run": "221",
+      "title": "Read deploy settings",
+      "cleanup": "verbose",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "KeyError: 'region'"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "archived part-00.bin 10 bytes",
+            "archived part-01.bin 10 bytes",
+            "archived part-02.bin 10 bytes",
+            "archived part-03.bin 10 bytes",
+            "archived part-04.bin 10 bytes",
+            "archived part-05.bin 10 bytes",
+            "archived part-06.bin 10 bytes",
+            "archived part-07.bin 10 bytes",
+            "archived part-08.bin 10 bytes",
+            "archived part-09.bin 10 bytes",
+            "archived part-10.bin 11 bytes",
+            "archived part-11.bin 11 bytes",
+            "archived part-12.bin 11 bytes",
+            "archived part-13.bin 11 bytes",
+            "archived part-14.bin 11 bytes",
+            "archived part-15.bin 11 bytes",
+            "archived part-16.bin 11 bytes",
+            "archived part-17.bin 11 bytes",
+            "verified 18 archive entries"
+          ]
+        }
+      ],
+      "expected": "KeyError L21"
+    },
+    {
+      "run": "222",
+      "title": "Render a status badge",
+      "cleanup": "quiet",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8",
+            "verified part-18.bin b8b0469c",
+            "verified part-19.bin 98eb9d06",
+            "verified part-20.bin 768c014f",
+            "verified part-21.bin c2c9e3cf",
+            "verified part-22.bin 0c5f58fe"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "TypeError: can only concatenate str (not \"int\") to str"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "verified 23 archive entries"
+          ]
+        }
+      ],
+      "expected": "TypeError L26"
+    },
+    {
+      "run": "223",
+      "title": "Render a status badge",
+      "cleanup": "verbose",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8",
+            "verified part-18.bin b8b0469c",
+            "verified part-19.bin 98eb9d06",
+            "verified part-20.bin 768c014f",
+            "verified part-21.bin c2c9e3cf",
+            "verified part-22.bin 0c5f58fe"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "TypeError: can only concatenate str (not \"int\") to str"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "archived part-00.bin 10 bytes",
+            "archived part-01.bin 10 bytes",
+            "archived part-02.bin 10 bytes",
+            "archived part-03.bin 10 bytes",
+            "archived part-04.bin 10 bytes",
+            "archived part-05.bin 10 bytes",
+            "archived part-06.bin 10 bytes",
+            "archived part-07.bin 10 bytes",
+            "archived part-08.bin 10 bytes",
+            "archived part-09.bin 10 bytes",
+            "archived part-10.bin 11 bytes",
+            "archived part-11.bin 11 bytes",
+            "archived part-12.bin 11 bytes",
+            "archived part-13.bin 11 bytes",
+            "archived part-14.bin 11 bytes",
+            "archived part-15.bin 11 bytes",
+            "archived part-16.bin 11 bytes",
+            "archived part-17.bin 11 bytes",
+            "archived part-18.bin 11 bytes",
+            "archived part-19.bin 11 bytes",
+            "archived part-20.bin 11 bytes",
+            "archived part-21.bin 11 bytes",
+            "archived part-22.bin 11 bytes",
+            "verified 23 archive entries"
+          ]
+        }
+      ],
+      "expected": "TypeError L26"
+    },
+    {
+      "run": "224",
+      "title": "Load a version tag",
+      "cleanup": "quiet",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8",
+            "verified part-18.bin b8b0469c",
+            "verified part-19.bin 98eb9d06",
+            "verified part-20.bin 768c014f",
+            "verified part-21.bin c2c9e3cf",
+            "verified part-22.bin 0c5f58fe",
+            "verified part-23.bin c72983f1",
+            "verified part-24.bin 5c80025b",
+            "verified part-25.bin ec703da5",
+            "verified part-26.bin 9236a626",
+            "verified part-27.bin dd1f3252"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "ValueError: invalid literal for int() with base 10: 'v3.0.1'"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "verified 28 archive entries"
+          ]
+        }
+      ],
+      "expected": "ValueError L31"
+    },
+    {
+      "run": "225",
+      "title": "Load a version tag",
+      "cleanup": "verbose",
+      "steps": [
+        {
+          "name": "prepare",
+          "exit_code": 0,
+          "lines": [
+            "verified part-00.bin de026cbb",
+            "verified part-01.bin c4793fb9",
+            "verified part-02.bin 65b52ff3",
+            "verified part-03.bin bdf22aa2",
+            "verified part-04.bin 475f97e6",
+            "verified part-05.bin 36998731",
+            "verified part-06.bin 73654e05",
+            "verified part-07.bin b57647e6",
+            "verified part-08.bin 825ee78b",
+            "verified part-09.bin 63e83dfa",
+            "verified part-10.bin d4be594f",
+            "verified part-11.bin f19fa61b",
+            "verified part-12.bin 6febf5bb",
+            "verified part-13.bin dae76331",
+            "verified part-14.bin b3449e4f",
+            "verified part-15.bin 29d562a7",
+            "verified part-16.bin 4e19a9aa",
+            "verified part-17.bin eb8358d8",
+            "verified part-18.bin b8b0469c",
+            "verified part-19.bin 98eb9d06",
+            "verified part-20.bin 768c014f",
+            "verified part-21.bin c2c9e3cf",
+            "verified part-22.bin 0c5f58fe",
+            "verified part-23.bin c72983f1",
+            "verified part-24.bin 5c80025b",
+            "verified part-25.bin ec703da5",
+            "verified part-26.bin 9236a626",
+            "verified part-27.bin dd1f3252"
+          ]
+        },
+        {
+          "name": "build",
+          "exit_code": 1,
+          "lines": [
+            "Traceback (most recent call last):",
+            "  File \"<string>\", line 1, in <module>",
+            "ValueError: invalid literal for int() with base 10: 'v3.0.1'"
+          ]
+        },
+        {
+          "name": "archive",
+          "exit_code": 0,
+          "lines": [
+            "archived part-00.bin 10 bytes",
+            "archived part-01.bin 10 bytes",
+            "archived part-02.bin 10 bytes",
+            "archived part-03.bin 10 bytes",
+            "archived part-04.bin 10 bytes",
+            "archived part-05.bin 10 bytes",
+            "archived part-06.bin 10 bytes",
+            "archived part-07.bin 10 bytes",
+            "archived part-08.bin 10 bytes",
+            "archived part-09.bin 10 bytes",
+            "archived part-10.bin 11 bytes",
+            "archived part-11.bin 11 bytes",
+            "archived part-12.bin 11 bytes",
+            "archived part-13.bin 11 bytes",
+            "archived part-14.bin 11 bytes",
+            "archived part-15.bin 11 bytes",
+            "archived part-16.bin 11 bytes",
+            "archived part-17.bin 11 bytes",
+            "archived part-18.bin 11 bytes",
+            "archived part-19.bin 11 bytes",
+            "archived part-20.bin 11 bytes",
+            "archived part-21.bin 11 bytes",
+            "archived part-22.bin 11 bytes",
+            "archived part-23.bin 11 bytes",
+            "archived part-24.bin 11 bytes",
+            "archived part-25.bin 11 bytes",
+            "archived part-26.bin 11 bytes",
+            "archived part-27.bin 11 bytes",
+            "verified 28 archive entries"
+          ]
+        }
+      ],
+      "expected": "ValueError L31"
+    }
+  ]
+}

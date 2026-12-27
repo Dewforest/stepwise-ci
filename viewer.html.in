@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Stepwise · CI agent trace lab</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f1;--ink:#172c30;--mid:#526568;--line:#d6deda;--green:#007b5d;--red:#b54d2b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0}button:focus-visible,select:focus-visible{outline:3px solid #f09f60;outline-offset:2px}button:hover{background:#e4ede8}button:disabled{cursor:default}select{background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px;max-width:100%}h1,h2,h3,p{margin:0}a{color:var(--green)}.wrap{width:min(1130px,92vw);margin:auto}header,.row,.brand,.legend{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{height:72px;border-bottom:1px solid var(--line)}.brand{font-size:19px;letter-spacing:-.7px;font-weight:730;gap:10px}.brand span{font:500 14px -apple-system,sans-serif;color:var(--mid);letter-spacing:0;border-left:1px solid var(--line);padding-left:12px}.chip,.overline,.cap{font:600 11px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase}.chip{background:#e1ebe4;border:1px solid #ccded0;border-radius:5px;color:#225944;padding:6px 10px}.hero{padding:32px 0 25px}.hero h1{font-size:clamp(29px,4vw,44px);font-weight:670;letter-spacing:-1.6px;line-height:1.16}.hero p{margin-top:10px;max-width:850px;font-size:16px;color:var(--mid)}.hero b{color:var(--green)}.table{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white;box-shadow:0 2px 2px #1232}.table>*{display:grid;align-items:center;grid-template-columns:1.2fr 2fr .76fr .95fr .84fr;gap:25px;padding:13px 22px;width:100%;text-align:right;font-variant-numeric:tabular-nums}.cap{background:#edf1ed;color:var(--mid);letter-spacing:.5px}.table>*+*{border-top:1px solid var(--line)}.table>* div:first-child,.table>* div:nth-child(2){text-align:left}.table b{font-size:15px}.table button[aria-pressed=true]{box-shadow:inset 4px 0 var(--green);background:#eef8f2}.graph{display:grid;grid-template-columns:1fr 64px;align-items:center;gap:10px;font:14px var(--mono);text-align:right!important}.track{height:11px;border-radius:3px;background:#e9eeec}.fill{display:block;height:100%;border-radius:3px}.dim{color:var(--mid)}.up{color:var(--green)}.down{color:var(--red)}.row{margin:28px 0 13px}.row h2{font-size:20px;letter-spacing:-.6px}.card{border:1px solid var(--line);overflow:hidden;border-radius:14px;display:grid;grid-template-columns:1.04fr 1fr;background:white}.trace{padding:22px;min-width:0}.legend{gap:8px;justify-content:flex-start}.tabs{background:#eef1ee;border-radius:8px;padding:4px;display:flex;width:fit-content;max-width:100%}.tabs button{padding:6px 13px;font-size:13px;border-radius:6px;font-weight:600}.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #14252123}.trace h3{font-size:19px;margin-top:20px;letter-spacing:-.3px}.result{font-size:14px;margin:4px 0 16px}.result b{font-family:var(--mono);font-size:14px}.pill{display:inline-block;padding:2px 7px;background:#e6f6eb;color:var(--green);border-radius:4px;font-size:12px;font-weight:600}.pill.miss{background:#fbece5;color:var(--red)}.flowrow{display:grid;grid-template-columns:115px 1fr 98px;gap:10px;align-items:center;font:12px/2.35 var(--mono)}.flowrow:first-child{font-weight:bold}.flowrow:last-child{color:var(--green)}.flowrow span:last-child{text-align:right}.waterfall{position:relative;background:repeating-linear-gradient(to right,#e4ebe8 0,#e4ebe8 1px,transparent 1px,transparent 25%);height:18px;overflow:hidden}.waterfall i{position:absolute;top:4px;height:10px;border-radius:3px;min-width:2px}.hint{font:12px/1.55 var(--mono);margin-top:14px;color:var(--mid);overflow-wrap:anywhere}.console{padding:20px;background:#142b30;color:#f1f7f4;min-width:0}.console .overline{color:#aad7c7}.console .legend{justify-content:space-between}.console button{font:13px -apple-system,sans-serif;border:1px solid #688682;color:#e5f2ec;padding:6px 10px;border-radius:5px}.console button:hover{background:#284446}.console button:disabled{opacity:.45}.log{height:220px;overflow:auto;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.75 var(--mono);color:#c7d7d9;margin:8px 0 0}.line{display:grid;grid-template-columns:25px auto;gap:8px}.line em{font-style:normal;color:#71969a;text-align:right}.line strong{color:#ffdfaa;background:#aa651744}.line:first-child{margin-top:2px}.flag{font-size:13px;display:flex;gap:8px;align-items:center;padding-top:12px;border-top:1px solid #355157;color:#a9d9c4}.flag.loss{color:#ffbe93}.note{font-size:13px;margin:14px 0 22px;color:var(--mid)}details{margin:14px 0 35px;border-top:1px solid var(--line);padding-top:14px;color:var(--mid)}summary{font-weight:650;cursor:pointer}details p{margin:10px 0;font-size:14px}pre{overflow:auto;font:12px/1.5 var(--mono);max-height:260px}.copy{background:#fff;border:1px solid var(--line);border-radius:5px;font-size:12px;padding:3px 8px}#round[hidden]{display:none}
+@media(max-width:850px){.card{grid-template-columns:1fr}.table>*{gap:10px;padding:11px;grid-template-columns:1.3fr 1fr .72fr 1fr .87fr}.cap{font-size:10px}.graph{display:block}.track{display:none}.table b{font-size:14px}.table>* div:nth-child(2){text-align:right}.hero{padding:24px 0}.trace,.console{padding:16px}}
+@media(max-width:540px){.brand span{display:none}.chip{font-size:9px}.table>*{grid-template-columns:1.28fr .85fr .75fr 1fr;gap:5px;font-size:13px}.table>* div:last-child{display:none}.table .cap{font-size:9px}.table b{font-size:12px}.flowrow{grid-template-columns:105px 1fr 90px}.row{gap:8px}.tabs button{font-size:12px;padding:6px 9px}.hero p{font-size:15px}.trace h3{font-size:18px}.log{font-size:11px}header{height:62px}}
+</style>
+<div class="wrap">
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#007b5d"/><path d="M5 21h7v-6h6V9h7" fill="none" stroke="#fff" stroke-width="3"/></svg>Stepwise <span>CI agent trace lab</span></div><div id="mode" class="chip"></div></header>
+<section class="hero"><h1>How much log does a CI agent need?</h1><p id="takeaway"></p></section>
+<section class="table" id="table" aria-label="Comparison by log view">
+<div class="cap"><div>Log view</div><div>All tokens</div><div>Correct</div><div>Tokens / hit</div><div>Median</div></div>
+</section>
+<div class="row"><h2>Inspect a recorded trace</h2><div class="legend"><select id="build" aria-label="Build"></select><select id="round" aria-label="Round"></select></div></div>
+<section class="card">
+<div class="trace"><div class="tabs" id="tabs" aria-label="Log policy"></div><h3 id="answer"></h3><div class="result" id="score"></div><div id="flow"></div><div class="hint" id="count"></div></div>
+<div class="console"><div class="legend"><span class="overline" id="tool"></span><button id="jump">Jump to error ↓</button></div><div class="log" tabindex="0" id="log"></div><div id="evidence" class="flag"></div></div>
+</section>
+<p class="note" id="note"></p>
+<details><summary>How to read this experiment</summary><p>Each run uses a local model to select a build ID, calls the same read-only tool and asks the model for a failure category and the exact diagnostic ID. A hit requires the right build, a visible ID and an exact answer after case folding. The only change within each comparison is the tool’s log view.</p><p>Full log contains every step. Tail keeps the last 12 lines, including cleanup. Failed steps returns all lines of steps with nonzero exit status. These are synthetic builds with real model calls. The blind spots in this small fixture set do not establish a production error rate.</p><p>All tokens includes both input and output tokens from each chat call, even on misses. Tokens per hit divides the total by correct diagnoses. An empty denominator shows a dash. Timings exclude model load and warm-up. Bars show wall-clock spans in the selected run. A local model has no external inference invoice. Hardware and energy are unpriced.</p></details>
+<details><summary>Inspect Sentry SDK span data for this trace</summary><pre id="raw"></pre></details>
+</div>
+<script id="dataset" type="application/json">__RESULTS_JSON__</script>
+<script>
+const data = JSON.parse(document.getElementById('dataset').textContent)
+const $=id=>document.getElementById(id), n=x=>x==null?'—':x.toLocaleString('en-US'), time=x=>x<1?x.toFixed(2)+' ms':n(Math.round(x))+' ms'
+const labels={full:'Full log',tail:'Last 12 lines',failed:'Failed steps'}, colors={full:'#688294',tail:'#d0814d',failed:'#008665'}
+const groups=data.summary, peak=Math.max(...Object.values(groups).map(x=>x.tokens))
+let selected='failed'
+const full=groups.full, short=groups.failed, drop=((1-short.tokens/full.tokens)*100).toFixed(1)
+$('mode').textContent=data.transport==='local capture'?'Local SDK capture':'Upload attempted · verify in Sentry'
+$('takeaway').innerHTML='Filtering by exit status used <b>'+drop+'% fewer tokens</b> than reading every line. Correct diagnoses went from <b>'+full.correct+' to '+short.correct+'</b> across '+full.tasks+' recorded attempts per view.'
+for(const key of Object.keys(labels)){
+ const a=groups[key],row=document.createElement('button'),tab=document.createElement('button')
+ row.innerHTML='<div><b>'+labels[key]+'</b></div><div class="graph"><div class="track"><i class="fill" style="background:'+colors[key]+';width:'+100*a.tokens/peak+'%"></i></div>'+n(a.tokens)+'</div><div>'+a.correct+' / '+a.tasks+'</div><div><b>'+n(a.per_success)+'</b></div><div>'+time(a.median_ms)+'</div>'
+ tab.textContent=labels[key]
+ for(const node of [tab,row]){node.dataset.policy=key;node.onclick=()=>{selected=key;draw()}}
+ $('table').append(row);$('tabs').append(tab)
+}
+for(const [build,title] of new Map(data.runs.map(r=>[r.build,r.title]))) $('build').add(new Option('#'+build+' · '+title,build))
+for(let i=1;i<=data.rounds;i++)$('round').add(new Option('Round '+i,i))
+$('round').hidden=data.rounds===1
+$('build').onchange=$('round').onchange=draw
+function draw(){
+ const r=data.runs.find(x=>x.build===$('build').value&&x.round===+$('round').value&&x.policy===selected)
+ document.querySelectorAll('[data-policy]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.policy===selected))
+ $('answer').textContent=r.answer||'Empty answer'
+ $('score').innerHTML='<span class="pill '+(r.correct?'':'miss')+'">'+(r.correct?'Correct':'Miss')+'</span> &nbsp; Expected <b></b>'
+ $('score').querySelector('b').textContent=r.expected
+ $('flow').replaceChildren()
+ const t=s=>Date.parse(s),origin=t(r.spans[0].start_timestamp), total=Math.max(1,t(r.spans[0].timestamp)-origin)
+ for(const span of r.spans){
+   const kind=span.data['stepwise.phase']||span.data['gen_ai.operation.name'],row=document.createElement('div')
+   row.className='flowrow'
+   const ms=t(span.timestamp)-t(span.start_timestamp),offset=t(span.start_timestamp)-origin
+   const label={invoke_agent:'Agent', 'choose-run':'↳ Pick build',execute_tool:'↳ read_ci', diagnose:'↳ Diagnose'}[kind]
+   const color={invoke_agent:'#334e58','choose-run':'#859dad',execute_tool:'#c87543',diagnose:'#008665'}[kind]
+   row.innerHTML='<span>'+label+'</span><div class="waterfall"><i style="background:'+color+';width:'+100*ms/total+'%;left:'+100*offset/total+'%"></i></div><span>'+(ms===0?'&lt;1 ms':time(ms))+'</span>'
+   $('flow').append(row)
+ }
+ $('count').textContent=n(r.input)+' in + '+n(r.output)+' out · '+n(r.input+r.output)+' tokens · '+time(r.ms)
+ const lines=r.log.split('\n'),box=$('log')
+ $('tool').textContent='read_ci · '+lines.length+' lines'
+ box.replaceChildren()
+ for(const [i,line] of lines.entries()){
+   const row=document.createElement('div'),num=document.createElement('em'),part=document.createElement(/^E\d\d\s/.test(line)?'strong':'span')
+   row.className='line';num.textContent=i+1;part.textContent=line;row.append(num,part);box.append(row)
+ }
+ const error=box.querySelector('strong')
+ $('jump').disabled=!error
+ $('jump').onclick=()=>{if(error)box.scrollTop+=error.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight*.42}
+ box.scrollTop=0
+ if(error)$('jump').click()
+ $('evidence').textContent=r.evidence?'✓ Diagnostic ID present in the model input':'× The expected diagnostic ID was missing'
+ $('evidence').className='flag'+(r.evidence?'':' loss')
+ $('note').textContent='Synthetic CI builds · '+data.model+' · MLX · '+data.rounds+' round'+(data.rounds===1?'':'s')+' · Sentry SDK trace '+r.trace
+ $('raw').textContent=JSON.stringify(r.spans,null,2)
+}
+draw()
+</script>
+</html>
